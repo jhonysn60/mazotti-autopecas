@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T00:00:00-03:00",
+  "title": "Design System: Mazzoti",
+  "extensions": {
+    "colorMeta": {
+      "primary": { "role": "primary", "displayName": "Mazzoti Red", "canonical": "#d32331", "tonalRamp": ["#fcf0f1", "#f2b9be", "#d32331", "#b91e2b", "#861621"] },
+      "background": { "role": "neutral", "displayName": "Paper Gray", "canonical": "#f4f4f2", "tonalRamp": ["#ffffff", "#f4f4f2", "#ececea", "#d8d8d5", "#686968"] },
+      "foreground": { "role": "neutral", "displayName": "Ink", "canonical": "#171819", "tonalRamp": ["#686968", "#343536", "#171819"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Barlow Condensed", "purpose": "Large opening and section headlines." },
+      "body": { "displayName": "Source Sans 3", "purpose": "Navigation, labels, form controls, and supporting copy." }
+    },
+    "shadows": [{ "name": "request-card", "value": "0 14px 36px #1718190b", "purpose": "Subtle separation for the vehicle request panel." }],
+    "motion": [
+      { "name": "link-color", "value": "color 0.18s ease", "purpose": "Navigation and text-link hover feedback." },
+      { "name": "card-hover", "value": "border-color 0.2s ease, transform 0.2s ease", "purpose": "Category card hover feedback." },
+      { "name": "image-hover", "value": "transform 0.4s ease, filter 0.3s ease", "purpose": "Subtle category image zoom and saturation change." }
+    ],
+    "breakpoints": [
+      { "name": "wide", "value": "1500px" },
+      { "name": "tablet", "value": "900px" },
+      { "name": "mobile", "value": "640px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Request Button", "kind": "button", "refersTo": "button-primary",
+      "description": "Red action placed inline after the four detail fields on desktop and full-width on narrower screens.",
+      "html": "<button class=\"request-submit\">Preparar consulta</button>",
+      "css": ".request-form { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; gap: 12px; align-items: end; } .request-submit { height: 44px; width: auto; border-radius: 3px; padding: 0 15px; background: #d32331; color: #fff; font-size: 12px; font-weight: 690; white-space: nowrap; } .request-submit:hover { background: #b91e2b; } @media (max-width: 1100px) { .request-form { grid-template-columns: 1fr 1fr; } .request-submit { grid-column: 1 / -1; width: 100%; } }"
+    },
+    {
+      "name": "Vehicle Detail Input", "kind": "input", "refersTo": "input",
+      "description": "Compact input for make, model, year, or requested part.",
+      "html": "<label class=\"field\"><span>Modelo</span><input placeholder=\"Ex.: Gol\" /></label>",
+      "css": ".field input { height: 42px; border: 1px solid #d7d7d4; border-radius: 3px; background: #fcfcfb; font-size: 13px; } .field input:focus-visible { border-color: #d32331; box-shadow: 0 0 0 2px #d323311a; }"
+    },
+    {
+      "name": "Application Ribbon", "kind": "custom",
+      "description": "Connects vehicle details to the requested part in the opening view.",
+      "html": "<div class=\"application-line\"><span class=\"line-node\">VEÍCULO</span><span class=\"line-rule\"></span><span class=\"line-node line-node-last\">PEÇA</span></div>",
+      "css": ".application-line { height: 40px; display: flex; align-items: center; color: #d32331; } .line-rule { height: 3px; flex: 1; margin: 0 12px; background: #d32331; } .line-node { font-size: 11px; font-weight: 750; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Linha de Aplicação",
+    "overview": "The page guides workshop users from vehicle details to the part they need. A red application ribbon connects those ends, while real vehicle and auto-parts photography grounds the technical sequence in a working shop. Condensed headings, practical sans-serif copy, white cards, paper-gray surfaces, and crisp black text create a direct hierarchy.",
+    "keyCharacteristics": ["Red application line connects vehicle to part.", "Real automotive photography anchors the page.", "Compact, direct information hierarchy for workshop use.", "shadcn/ui source components provide buttons, cards, and inputs."],
+    "rules": [
+      { "name": "The Application Line Rule", "body": "Red carries the path between vehicle and part and marks key actions; keep it legible against neutral surfaces.", "section": "colors" },
+      { "name": "The Fast Scan Rule", "body": "Use Barlow Condensed for prominent headlines and Source Sans 3 for functional copy and controls.", "section": "typography" }
+    ],
+    "dos": ["Do preserve the red route from vehicle to part.", "Do use Barlow Condensed headings and Source Sans 3 functional text.", "Do use real vehicle and parts photography with restrained saturation.", "Do build common controls from the existing shadcn/ui source components."],
+    "donts": ["Don't present the prepared form summary as a transmitted request, inventory result, or confirmed fitment.", "Don't add unsupported business claims about price, stock, delivery, warranty, or specialization.", "Don't replace workshop photography with obviously synthetic-looking imagery."]
+  }
+}

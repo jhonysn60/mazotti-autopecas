@@ -1,0 +1,10 @@
+.impeccable/
+!.impeccable/
+.impeccable/*
+!.impeccable/design.json
+work/
+work-schema.txt
+work-seed.txt
+shadcn-ui-mcp-server/
+site/node_modules/
+site/dist/
